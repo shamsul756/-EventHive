@@ -57,7 +57,24 @@ const update_events: RequestHandler = async (req, res) => {
     const message =
       error instanceof Error ? error.message : "something went wrong!!!!";
     res.status(message === "Event not found!" ? 404 : 500).send({
-      
+      message,
+      data: null,
+    });
+  }
+};
+
+const delete_events: RequestHandler = async (req, res) => {
+  try {
+    const id = req.params.id;
+    const result = await events_services.delete_events(id as string);
+    res.status(200).send({
+      message: "Event deleted successfully",
+      data: result,
+    });
+  } catch (error: unknown) {
+    const message =
+      error instanceof Error ? error.message : "something went wrong!!!!";
+    res.status(message === "Event not found!" ? 404 : 500).send({
       message,
       data: null,
     });
@@ -68,4 +85,5 @@ export const event_controller = {
   create_events,
   get_events,
   update_events,
+  delete_events,
 };

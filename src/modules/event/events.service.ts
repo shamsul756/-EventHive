@@ -3,7 +3,7 @@ import { IEvents } from "./events.interface";
 
 const create_events = async (
   payload: IEvents,
-  organizer_id: number | string 
+  organizer_id: number | string
 ) => {
   const { title, description, category, date, location, total_seats, price } =
     payload;
@@ -24,8 +24,17 @@ const create_events = async (
     VALUES ($1, $2, $3, $4, $5, $6, $6, $7, $8)
     RETURNING *
     `,
-    
-    [title, description, category, date, location, total_seats, price, organizer_id]
+
+    [
+      title,
+      description,
+      category,
+      date,
+      location,
+      total_seats,
+      price,
+      organizer_id,
+    ]
   );
 
   return result.rows[0];
@@ -37,7 +46,7 @@ const get_events = async (search?: string) => {
 
   if (search) {
     sql = `SELECT * FROM events WHERE title ILIKE $1 OR description ILIKE $1`;
-    params = [`%${search}%`]; 
+    params = [`%${search}%`];
   }
 
   const result = await pool.query(sql, params);
@@ -72,8 +81,18 @@ const update_events = async (id: string, payload: Partial<IEvents>) => {
   return result.rows[0];
 };
 
+const delete_events = async (id: string) => {
+  const result = await pool.query(
+    `
+    DELETE FROM events WHERE id = $1
+    `,
+    [id]
+  );
+  return result.rows;
+};
 export const events_services = {
   create_events,
   get_events,
   update_events,
+  delete_events
 };

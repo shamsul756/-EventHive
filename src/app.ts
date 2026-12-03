@@ -2,6 +2,7 @@ import express from "express";
 import cors from "cors";
 import auth_router from "./modules/auth/auth.routes";
 import event_router from "./modules/event/events.routes";
+import error_handler from "./middleware/error.middleware";
 const app = express();
 app.use(cors({ origin: "http://localhost:8080" }));
 
@@ -13,6 +14,12 @@ app.get("/", (req, res) => {
 });
 
 app.use("/api/v1/auth", auth_router);
-app.use("/api/v1/events", event_router );
+app.use("/api/v1/events", event_router);
+app.use((req, res, next) => {
+  const error = new Error(`Not found - ${req.originalUrl}`);
+  (error as any).statusCode = 404;
+  next(error);
+});
+app.use(error_handler);
 
 export default app;
