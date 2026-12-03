@@ -1,7 +1,7 @@
 import { RequestHandler } from "express";
 import { events_services } from "./events.service";
 
-const create_events: RequestHandler = async (req, res) => {
+const create_events: RequestHandler = async (req, res, next) => {
   try {
     const organizer_id = (req as any).user?.id ?? req.body.organizer_id;
 
@@ -18,12 +18,14 @@ const create_events: RequestHandler = async (req, res) => {
       data: result,
     });
   } catch (error: unknown) {
-    res.status(500).send({
-      // CHANGED: proper status code
-      message:
-        error instanceof Error ? error.message : "something went wrong!!!!",
-      data: null,
-    });
+    // res.status(500).send({
+    //   // CHANGED: proper status code
+    //   message:
+    //     error instanceof Error ? error.message : "something went wrong!!!!",
+    //   data: null,
+    // });
+
+    next(error);
   }
 };
 
