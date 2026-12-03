@@ -1,8 +1,10 @@
-import { title } from "process";
 import { pool } from "../../config/db";
 import { IEvents } from "./events.interface";
 
-const create_events = async (payload: IEvents) => {
+const create_events = async (
+  payload: IEvents,
+  organizer_id: number | string 
+) => {
   const { title, description, category, date, location, total_seats, price } =
     payload;
 
@@ -22,39 +24,56 @@ const create_events = async (payload: IEvents) => {
     VALUES ($1, $2, $3, $4, $5, $6, $6, $7, $8)
     RETURNING *
     `,
-    [title, description, category, date, location, total_seats, price]
+    
+    [title, description, category, date, location, total_seats, price, organizer_id]
   );
 
   return result.rows[0];
 };
 
-const get_events = async (search: string) => {
-  let sql = ` 
-    SELECT * FROM events 
-    `;
+const get_events = async (search?: string) => {
+  let sql = `SELECT * FROM events`;
   let params: any[] = [];
+
   if (search) {
-    sql = ` 
-    SELECT * FROM events  WHERE title ILIKE $1 OR description ILIKE $1
-    `;
-    params = [`%${search} %`];
+    sql = `SELECT * FROM events WHERE title ILIKE $1 OR description ILIKE $1`;
+    params = [`%${search}%`]; 
   }
- 
-    const result = await pool.query(sql, params);
-    return result.rows;
-  
+
+  const result = await pool.query(sql, params);
+  return result.rows;
 };
 
-const update_events = async(id:string, payload : Partial<IEvents>) =>{
-  payload
+const update_events = async (id: string, payload: Partial<IEvents>) => {
+  const { title, description, category, date, location, total_seats, price } =
+    payload;
 
   const result = await pool.query(
-
     `
-    UPDATE events 
-    SET title =  COLESECE ($1, title), description, category, date, location, total_seats, price
-    `
-  )
-}
+      UPDATE events
+      SET
+        title       = COALESCE($1, title),
+        description = COALESCE($2, description),
+        category    = COALESCE($3, category),
+        date        = COALESCE($4, date),
+        location    = COALESCE($5, location),
+        total_seats = COALESCE($6, total_seats),
+        price       = COALESCE($7, price)
+      WHERE id = $8
+      RETURNING *;
+    `,
+    [title, description, category, date, location, total_seats, price, id]
+  );
 
-export const events_services = { create_events, get_events };
+  if (result.rowCount === 0) {
+    throw new Error("Event not found!");
+  }
+
+  return result.rows[0];
+};
+
+export const events_services = {
+  create_events,
+  get_events,
+  update_events,
+};
