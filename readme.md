@@ -1,4 +1,23 @@
+## 🚀 Deployment
 
+- GitHub Repository: https://github.com/shamsul756/-EventHive
+- Live API: [Add your deployed backend URL here]
+
+For Vercel deployments, configure `DATABASE_URL` and `JWT_SECRET` in the
+project's Environment Variables settings, then redeploy. `vercel.json` routes
+requests to the Express application in `src/app.ts`.
+
+## 🎤 Technical Interview Video
+
+question 1 : https://drive.google.com/file/d/1VMVGiSoq7uiWuzq9VlQlCy5h4WmKfTmG/view?usp=drive_link
+
+## 👨‍💻 Author
+
+**Shamsul**
+
+GitHub: [@shamsul756](https://github.com/shamsul756)
+
+---
 # 🎉 EventHive – Event & Ticket Booking Platform
 
 EventHive is a scalable backend application for managing community events and ticket bookings. It provides secure authentication, role-based access control, event management, and booking functionality.
@@ -123,21 +142,6 @@ EventHive uses PostgreSQL with three main tables:
 
 All database operations use parameterized SQL queries for security.
 
-## 🚀 Deployment
 
-- GitHub Repository: https://github.com/shamsul756/-EventHive
-- Live API: [Add your deployed backend URL here]
-
-## 🎤 Technical Interview Video
-
-[Add your Google Drive or YouTube video link here]
-
-## 👨‍💻 Author
-
-**Shamsul**
-
-GitHub: [@shamsul756](https://github.com/shamsul756)
-
----
 
 
