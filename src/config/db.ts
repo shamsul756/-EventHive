@@ -1,5 +1,5 @@
 
-import config from "./env";
+import config from "./env.js";
 import pg from "pg";
 
 

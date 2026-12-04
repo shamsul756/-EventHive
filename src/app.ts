@@ -1,8 +1,9 @@
 import express from "express";
 import cors from "cors";
-import auth_router from "./modules/auth/auth.routes";
-import event_router from "./modules/event/events.routes";
-import error_handler from "./middleware/error.middleware";
+import auth_router from "./modules/auth/auth.routes.js";
+import event_router from "./modules/event/events.routes.js";
+import error_handler from "./middleware/error.middleware.js";
+
 const app = express();
 app.use(cors({ origin: "http://localhost:8080" }));
 

@@ -1,5 +1,7 @@
-import { pool } from "../../config/db";
-import { IEvents } from "./events.interface";
+
+
+import { pool } from "../../config/db.js";
+import { IEvents } from "./events.interface.js";
 
 const create_events = async (
   payload: IEvents,

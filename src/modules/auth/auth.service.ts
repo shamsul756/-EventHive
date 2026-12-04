@@ -1,7 +1,14 @@
-import { pool } from "../../config/db";
-import { jwt_helpers } from "../../utils/jwt_helpers";
-import { password_helpers } from "../../utils/password_helpers";
-import { IUser } from "./auth.interface";
+import { pool } from "../../config/db.js";
+import { jwt_helpers } from "../../utils/jwt_helpers.js";
+import { password_helpers } from "../../utils/password_helpers.js";
+
+interface IUser {
+  id: number;
+  name: string;
+  email: string;
+  password: string;
+  role: string;
+}
 
 const register = async (payload: IUser) => {
   const { name, email, password, role } = payload;

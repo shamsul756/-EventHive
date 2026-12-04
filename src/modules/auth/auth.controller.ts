@@ -1,8 +1,5 @@
-import bcrypt from "bcryptjs";
 import { RequestHandler } from "express";
-import { password_helpers } from "../../utils/password_helpers";
-import { pool } from "../../config/db";
-import { auth_service } from "./auth.service";
+import { auth_service } from "./auth.service.js";
 
 const register: RequestHandler = async (req, res, next) => {
   try {

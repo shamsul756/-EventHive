@@ -1,7 +1,7 @@
 ## 🚀 Deployment
 
 - GitHub Repository: https://github.com/shamsul756/-EventHive
-- Live API: [Add your deployed backend URL here]
+- Live API: https://event-hive-chi-ashen.vercel.app/
 
 For Vercel deployments, configure `DATABASE_URL` and `JWT_SECRET` in the
 project's Environment Variables settings, then redeploy. `vercel.json` routes
@@ -11,6 +11,7 @@ requests to the Express application in `src/app.ts`.
 
 question 1 : https://drive.google.com/file/d/1VMVGiSoq7uiWuzq9VlQlCy5h4WmKfTmG/view?usp=drive_link
 
+question 2 : https://drive.google.com/file/d/1iO9ST_PcCLM_3-EIj5jj5gy1zi-vep1h/view?usp=sharing 
 ## 👨‍💻 Author
 
 **Shamsul**

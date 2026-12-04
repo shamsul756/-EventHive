@@ -1,5 +1,6 @@
 import { RequestHandler } from "express";
-import { events_services } from "./events.service";
+import { events_services } from "./events.service.js";
+// import { events_services } from "./event.service";
 
 const create_events: RequestHandler = async (req, res, next) => {
   try {

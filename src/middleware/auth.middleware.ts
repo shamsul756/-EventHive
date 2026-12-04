@@ -1,5 +1,6 @@
+
 import { RequestHandler, Request, Response, NextFunction } from "express";
-import { jwt_helpers } from "../utils/jwt_helpers";
+import { jwt_helpers } from "../utils/jwt_helpers.js";
 import { JwtPayload } from "jsonwebtoken";
 
 const verifyToken: RequestHandler = async (req, res, next) => {

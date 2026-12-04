@@ -1,5 +1,6 @@
 import jwt, { JwtPayload } from "jsonwebtoken";
-import config from "../config/env";
+import config from "../config/env.js";
+// import config from "../config/env";
 
 const generate_token = (payload: JwtPayload) => {
   return jwt.sign(payload, config.jwt_secret as string, {

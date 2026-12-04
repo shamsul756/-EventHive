@@ -1,7 +1,9 @@
-import app from "./app";
-import { pool } from "./config/db";
-import config from "./config/env";
-import { init_database } from "./config/initDB";
+
+
+import app from "./app.js";
+import { pool } from "./config/db.js";
+import config from "./config/env.js";
+import { init_database } from "./config/initDB.js";
 
 const startServer = async () => {
   try {
